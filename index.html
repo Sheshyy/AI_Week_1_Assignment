@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Learning Platform</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f5f7fa;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 2rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      opacity: 0.9;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.5rem 1rem;
+      background-color: white;
+      color: #667eea;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      background-color: #f0f0f0;
+      transform: translateX(-5px);
+    }
+
+    main {
+      padding: 3rem 0;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    .course-card h3 {
+      color: #667eea;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-meta {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .course-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .course-card p {
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #e0e7ff;
+      color: #667eea;
+    }
+
+    .btn-secondary:hover {
+      background: #c7d2fe;
+    }
+
+    .course-detail {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .course-header {
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .course-header h2 {
+      color: #667eea;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .progress-section {
+      background: #f8f9ff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background-color: #e0e7ff;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.5s ease;
+    }
+
+    .lessons-list {
+      margin-top: 2rem;
+    }
+
+    .lessons-list h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    .lesson-item {
+      background: #f8f9ff;
+      padding: 1rem 1.5rem;
+      margin-bottom: 0.75rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .lesson-item:hover {
+      background: #e0e7ff;
+    }
+
+    .lesson-number {
+      background: #667eea;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .lesson-info {
+      flex-grow: 1;
+    }
+
+    .lesson-title {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .lesson-duration {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .completed-badge {
+      background: #10b981;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 1rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>E-Learning Platform</h1>
+      <p>Expand your knowledge with our comprehensive courses</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Home Page -->
+    <div id="home-page">
+      <h2 style="font-size: 1.75rem; margin-bottom: 1rem; color: #333;">Available Courses</h2>
+      <div class="courses-grid" id="courses-grid"></div>
+    </div>
+
+    <!-- Course Detail Page -->
+    <div id="course-detail-page" class="hidden">
+      <a href="#" class="back-button" id="back-button">← Back to Courses</a>
+      <div class="course-detail" id="course-detail"></div>
+    </div>
+  </main>
+
+  <script>
+    // Course data
+    const courses = [
+      {
+        id: 1,
+        title: "Web Development Fundamentals",
+        description: "Learn the basics of HTML, CSS, and JavaScript to build modern websites.",
+        instructor: "Sarah Johnson",
+        duration: "8 weeks",
+        lessons: [
+          { title: "Introduction to HTML", duration: "45 min" },
+          { title: "CSS Styling Basics", duration: "60 min" },
+          { title: "JavaScript Fundamentals", duration: "90 min" },
+          { title: "Responsive Design", duration: "75 min" },
+          { title: "Building Your First Website", duration: "120 min" }
+        ]
+      },
+      {
+        id: 2,
+        title: "Python for Data Science",
+        description: "Master Python programming and data analysis with pandas, numpy, and matplotlib.",
+        instructor: "Dr. Michael Chen",
+        duration: "10 weeks",
+        lessons: [
+          { title: "Python Basics", duration: "50 min" },
+          { title: "Data Structures", duration: "65 min" },
+          { title: "NumPy Arrays", duration: "70 min" },
+          { title: "Pandas DataFrames", duration: "80 min" },
+          { title: "Data Visualization", duration: "90 min" },
+          { title: "Real-world Project", duration: "150 min" }
+        ]
+      },
+      {
+        id: 3,
+        title: "Digital Marketing Essentials",
+        description: "Discover strategies for SEO, social media marketing, and content creation.",
+        instructor: "Emma Williams",
+        duration: "6 weeks",
+        lessons: [
+          { title: "Marketing Fundamentals", duration: "40 min" },
+          { title: "SEO Strategies", duration: "55 min" },
+          { title: "Social Media Marketing", duration: "60 min" },
+          { title: "Content Creation", duration: "70 min" }
+        ]
+      },
+      {
+        id: 4,
+        title: "UI/UX Design Principles",
+        description: "Create beautiful and user-friendly interfaces with modern design principles.",
+        instructor: "Alex Rodriguez",
+        duration: "7 weeks",
+        lessons: [
+          { title: "Design Thinking", duration: "45 min" },
+          { title: "User Research", duration: "60 min" },
+          { title: "Wireframing", duration: "55 min" },
+          { title: "Prototyping", duration: "75 min" },
+          { title: "Visual Design", duration: "80 min" }
+        ]
+      }
+    ];
+
+    // Get completed courses from localStorage
+    function getCompletedCourses() {
+      const completed = localStorage.getItem('completedCourses');
+      return completed ? JSON.parse(completed) : [];
+    }
+
+    // Save completed course
+    function markCourseComplete(courseId) {
+      const completed = getCompletedCourses();
+      if (!completed.includes(courseId)) {
+        completed.push(courseId);
+        localStorage.setItem('completedCourses', JSON.stringify(completed));
+      }
+    }
+
+    // Check if course is completed
+    function isCourseCompleted(courseId) {
+      return getCompletedCourses().includes(courseId);
+    }
+
+    // Render courses grid
+    function renderCourses() {
+      const grid = document.getElementById('courses-grid');
+      grid.innerHTML = '';
+
+      courses.forEach(course => {
+        const isCompleted = isCourseCompleted(course.id);
+        const card = document.createElement('div');
+        card.className = 'course-card';
+        card.innerHTML = `
+          <h3>${course.title}</h3>
+          <div class="course-meta">
+            <span>👨‍🏫 ${course.instructor}</span>
+            <span>⏱️ ${course.duration}</span>
+          </div>
+          <p>${course.description}</p>
+          <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">
+            📚 ${course.lessons.length} lessons
+          </p>
+          ${isCompleted ? '<span class="completed-badge">✓ Completed</span>' : ''}
+          <button class="btn" onclick="viewCourse(${course.id})">View Course</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // View course detail
+    function viewCourse(courseId) {
+      const course = courses.find(c => c.id === courseId);
+      if (!course) return;
+
+      const isCompleted = isCourseCompleted(courseId);
+      const detailContainer = document.getElementById('course-detail');
+      
+      detailContainer.innerHTML = `
+        <div class="course-header">
+          <h2>${course.title}</h2>
+          <div class="course-meta">
+            <span>👨‍🏫 ${course.instructor}</span>
+            <span>⏱️ ${course.duration}</span>
+            <span>📚 ${course.lessons.length} lessons</span>
+          </div>
+          <p style="margin-top: 1rem; font-size: 1.1rem;">${course.description}</p>
+        </div>
+
+        <div class="progress-section">
+          <h3 style="margin-bottom: 0.5rem;">Course Progress</h3>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${isCompleted ? '100' : '0'}%"></div>
+          </div>
+          <p style="color: #666; font-size: 0.9rem;">
+            ${isCompleted ? 'Course completed! 🎉' : 'Start learning to track your progress'}
+          </p>
+        </div>
+
+        <div class="lessons-list">
+          <h3>Course Curriculum</h3>
+          ${course.lessons.map((lesson, index) => `
+            <div class="lesson-item">
+              <div class="lesson-number">${index + 1}</div>
+              <div class="lesson-info">
+                <div class="lesson-title">${lesson.title}</div>
+                <div class="lesson-duration">${lesson.duration}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        ${!isCompleted ? `
+          <button class="btn" onclick="completeCourse(${courseId})" style="margin-top: 2rem;">
+            Mark as Completed
+          </button>
+        ` : `
+          <div class="completed-badge" style="margin-top: 2rem;">
+            ✓ You've completed this course!
+          </div>
+        `}
+      `;
+
+      document.getElementById('home-page').classList.add('hidden');
+      document.getElementById('course-detail-page').classList.remove('hidden');
+    }
+
+    // Complete course
+    function completeCourse(courseId) {
+      console.log('[v0] Marking course as complete:', courseId);
+      markCourseComplete(courseId);
+      viewCourse(courseId);
+    }
+
+    // Back button
+    document.getElementById('back-button').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('course-detail-page').classList.add('hidden');
+      document.getElementById('home-page').classList.remove('hidden');
+      renderCourses();
+    });
+
+    // Initial render
+    renderCourses();
+  </script>
+</body>
+</html>
